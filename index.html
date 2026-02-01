@@ -136,16 +136,13 @@ canvas {
 <div id="peach">🍑</div>
 
 <script>
-/* ===============================
-   CONFIG
-================================ */
+
+/* MAIN CONFIG */
 const TARGET_DATE = new Date(2026, 2, 1, 0, 0, 0); // March = 2 (0-based)
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAX_BANANAS = 150;
 
-/* ===============================
-   COUNTDOWN
-================================ */
+/* COUNTDOWN */
 const countdownEl = document.getElementById('countdown');
 let countdownClicks = 0;
 let chaosMode = false;
@@ -182,9 +179,7 @@ countdownEl.addEventListener('click', () => {
   }
 });
 
-/* ===============================
-   CANVAS + BANANAS
-================================ */
+/* CANVAS + BANANAS */
 const canvas = document.getElementById('scene');
 const ctx = canvas.getContext('2d');
 
@@ -220,12 +215,12 @@ class Banana {
     const dy = ty - this.y;
     const dist = Math.hypot(dx, dy) || 1;
 
-    // 🟡 Once close enough → start dying
+    // Once close enough → start dying
     if (dist < 40 && !this.dying) {
       this.dying = true;
     }
 
-    // 🧲 Only attract if alive
+    // Only attract if alive
     if (!this.dying) {
       const forceBase = chaosMode ? 0.35 : 0.12;
       const force = Math.min(forceBase, 80 / dist);
@@ -234,7 +229,7 @@ class Banana {
       this.vy += (dy / dist) * force;
     }
 
-    // 🧠 Damping
+    // Damping
     this.vx *= 0.98;
     this.vy *= 0.98;
 
@@ -243,7 +238,7 @@ class Banana {
 
     this.rot += this.rotSpeed;
 
-    // 💀 Fade out once dying
+    // Fade out once dying
     if (this.dying) {
       this.life -= 0.05;
     }
@@ -318,9 +313,7 @@ function loop() {
 
 loop();
 
-/* ===============================
-   PEACH INTERACTION
-================================ */
+/* PEACH INTERACTION */
 const peach = document.getElementById('peach');
 
 peach.addEventListener('click', () => {
@@ -332,9 +325,7 @@ peach.addEventListener('click', () => {
   );
 });
 
-/* ===============================
-   MEME TEXT
-================================ */
+/* MEME TEXT */
 function showMeme(text) {
   const el = document.createElement('div');
   el.className = 'meme';
@@ -343,9 +334,7 @@ function showMeme(text) {
   setTimeout(() => el.remove(), 1500);
 }
 
-/* ===============================
-   KONAMI CODE
-================================ */
+/* KONAMI CODE */
 const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
 let kIndex = 0;
 
